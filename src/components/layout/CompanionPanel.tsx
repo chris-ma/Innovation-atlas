@@ -1,0 +1,69 @@
+import { StillLife } from '../../assets/icons';
+import Icon from '../ui/Icon';
+
+const suggestions = [
+  { label: 'Help me design a pricing experiment', icon: 'note' as const },
+  { label: 'Draft interview questions for anglers', icon: 'doc' as const },
+  { label: 'Analyze my landing page data', icon: 'bars' as const },
+  { label: "Summarize what I've learned so far", icon: 'lines' as const },
+];
+
+function SuggestionIcon({ kind }: { kind: 'note' | 'doc' | 'bars' | 'lines' }) {
+  if (kind === 'bars' || kind === 'lines') return <Icon kind={kind} className="size-3.5" />;
+  return (
+    <span className="relative block size-3.5 shrink-0">
+      <span className="absolute top-[2.5px] left-px h-[9px] w-3 rounded-[2px] border-[1.1px] border-charcoal" />
+      {kind === 'doc' && <span className="absolute top-[5px] left-[4.5px] h-px w-[5px] bg-charcoal" />}
+    </span>
+  );
+}
+
+export default function CompanionPanel() {
+  return (
+    <aside className="flex h-full w-[218px] shrink-0 flex-col gap-3.5 border-t border-l border-stone bg-bone px-5 pt-[22px] pb-5">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-1.5">
+          <p className="text-[12.5px] font-semibold text-charcoal">Companion</p>
+          <span className="rounded-[4px] bg-stone px-1.5 py-0.5 text-[8.5px] font-semibold tracking-[0.6px] text-graphite">BETA</span>
+        </div>
+        <p className="text-[13px] text-graphite">×</p>
+      </div>
+
+      <div className="flex flex-col gap-2.5 pt-6">
+        <p className="font-serif text-[21px] leading-[27px] text-charcoal">
+          Good thinking,
+          <br />
+          Christopher.
+        </p>
+        <p className="text-[11.5px] leading-4 text-graphite">How can I help you move forward today?</p>
+      </div>
+
+      <div className="flex flex-col gap-2.5 pt-3.5">
+        {suggestions.map((s) => (
+          <button
+            key={s.label}
+            type="button"
+            className="flex items-start gap-2.5 rounded-[8px] border border-stone bg-parchment p-3 text-left hover:border-graphite/40"
+          >
+            <SuggestionIcon kind={s.icon} />
+            <p className="flex-1 text-[11px] leading-[15px] text-charcoal">{s.label}</p>
+          </button>
+        ))}
+      </div>
+
+      <div className="flex-1" />
+
+      <div className="flex items-center justify-between rounded-[8px] border border-stone bg-white py-[11px] pr-[11px] pl-[13px]">
+        <span className="text-[11px] text-graphite">Ask anything...</span>
+        <span className="text-xs text-graphite">→</span>
+      </div>
+      <p className="text-[9.5px] leading-[13px] text-graphite">
+        Companion can make mistakes.
+        <br />
+        Verify important information.
+      </p>
+
+      <StillLife />
+    </aside>
+  );
+}
