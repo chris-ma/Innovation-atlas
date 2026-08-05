@@ -5,9 +5,9 @@ const AVATAR_COLORS = ['bg-stone', 'bg-sand', 'bg-clay/70', 'bg-moss/70'];
 export default function StudioHeader() {
   return (
     <div className="flex w-full flex-col gap-2.5 pt-3">
-      <div className="flex w-full items-center justify-between">
-        <div className="flex items-center gap-3.5">
-          <p className="font-serif text-[40px] leading-[46px] text-charcoal">Fish Planner</p>
+      <div className="flex w-full flex-wrap items-center justify-between gap-y-3">
+        <div className="flex flex-wrap items-center gap-3 sm:gap-3.5">
+          <p className="font-serif text-[28px] leading-[34px] text-charcoal sm:text-[40px] sm:leading-[46px]">Fish Planner</p>
           <div className="flex items-center gap-1.5 rounded-full border border-stone py-[5px] pr-2.5 pl-3">
             <span className="text-[11.5px] font-medium text-charcoal">Active</span>
             <span className="text-[10px] text-graphite">⌄</span>
@@ -15,7 +15,7 @@ export default function StudioHeader() {
         </div>
 
         <div className="flex items-center gap-4">
-          <div className="relative flex h-[30px] w-[104px] items-center">
+          <div className="relative hidden h-[30px] w-[104px] items-center sm:flex">
             {AVATAR_COLORS.map((color, i) => (
               <div
                 key={i}
@@ -29,7 +29,7 @@ export default function StudioHeader() {
           </div>
           <button
             type="button"
-            className="flex items-center gap-2 rounded-[8px] bg-charcoal py-2.5 pr-[18px] pl-4 text-[12px] font-medium text-white hover:bg-charcoal/90"
+            className="flex items-center gap-2 rounded-[8px] bg-charcoal py-2.5 pr-[18px] pl-4 text-[12px] font-medium whitespace-nowrap text-white hover:bg-charcoal/90"
           >
             <ShareIcon className="size-[11px]" />
             Share Studio

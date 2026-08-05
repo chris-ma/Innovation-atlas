@@ -15,6 +15,27 @@ export function LogoMark({ className }: IconProps) {
   );
 }
 
+export function MenuIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 18 18" fill="none" className={className} aria-hidden="true">
+      <path d="M2.5 5h13M2.5 9h13M2.5 13h13" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function SparkIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 18 18" fill="none" className={className} aria-hidden="true">
+      <path
+        d="M9 2.5c.4 2.4 1.1 3.9 2 4.8.9.9 2.4 1.6 4.8 2-2.4.4-3.9 1.1-4.8 2-.9.9-1.6 2.4-2 4.8-.4-2.4-1.1-3.9-2-4.8-.9-.9-2.4-1.6-4.8-2 2.4-.4 3.9-1.1 4.8-2 .9-.9 1.6-2.4 2-4.8Z"
+        stroke="currentColor"
+        strokeWidth="1.1"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function SearchIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 9 9" fill="none" className={className} aria-hidden="true">

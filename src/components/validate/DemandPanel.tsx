@@ -10,7 +10,7 @@ const BAR_COLOR: Record<string, string> = {
 export default function DemandPanel() {
   return (
     <div className="flex w-full flex-col gap-3.5 rounded-[10px] border-[1.2px] border-clay bg-sand px-5 py-[18px]">
-      <div className="flex w-full items-center justify-between">
+      <div className="flex w-full flex-wrap items-center justify-between gap-2">
         <div className="flex flex-col gap-[3px]">
           <p className="font-serif text-[17px] leading-[21px] text-charcoal">Demand</p>
           <p className="text-[10.5px] leading-[15px] text-graphite">
@@ -22,7 +22,7 @@ export default function DemandPanel() {
         </div>
       </div>
 
-      <div className="flex items-start gap-3.5">
+      <div className="flex flex-col items-stretch gap-3.5 lg:flex-row lg:items-start">
         <div className="flex flex-1 flex-col gap-2.5 rounded-[9px] border border-stone bg-parchment px-[15px] py-3.5">
           <p className="text-[8.5px] font-semibold tracking-[0.8px] text-graphite">DEMAND FUNNEL</p>
           <div className="flex items-baseline justify-between">
@@ -80,7 +80,7 @@ export default function DemandPanel() {
           </div>
         </div>
 
-        <div className="flex w-[260px] shrink-0 flex-col gap-2.5 rounded-[9px] border border-stone bg-parchment px-[15px] py-3.5">
+        <div className="flex w-full flex-col gap-2.5 rounded-[9px] border border-stone bg-parchment px-[15px] py-3.5 lg:w-[260px] lg:shrink-0">
           <p className="text-[8.5px] font-semibold tracking-[0.8px] text-forest">DISPLACEMENT</p>
           <div className="flex items-baseline justify-between">
             <p className="font-serif text-2xl leading-7 text-forest">58%</p>

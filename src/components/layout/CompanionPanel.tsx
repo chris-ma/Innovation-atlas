@@ -18,15 +18,26 @@ function SuggestionIcon({ kind }: { kind: 'note' | 'doc' | 'bars' | 'lines' }) {
   );
 }
 
-export default function CompanionPanel() {
+type CompanionPanelProps = {
+  open: boolean;
+  onClose: () => void;
+};
+
+export default function CompanionPanel({ open, onClose }: CompanionPanelProps) {
   return (
-    <aside className="flex h-full w-[218px] shrink-0 flex-col gap-3.5 border-t border-l border-stone bg-bone px-5 pt-[22px] pb-5">
+    <aside
+      className={`fixed inset-y-0 right-0 z-50 flex h-full w-[280px] max-w-[85vw] shrink-0 flex-col gap-3.5 overflow-y-auto border-t border-l border-stone bg-bone px-5 pt-[22px] pb-5 transition-transform duration-200 xl:sticky xl:top-0 xl:z-auto xl:h-screen xl:w-[218px] xl:max-w-none xl:translate-x-0 ${
+        open ? 'translate-x-0' : 'translate-x-full'
+      }`}
+    >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-1.5">
           <p className="text-[12.5px] font-semibold text-charcoal">Companion</p>
           <span className="rounded-[4px] bg-stone px-1.5 py-0.5 text-[8.5px] font-semibold tracking-[0.6px] text-graphite">BETA</span>
         </div>
-        <p className="text-[13px] text-graphite">×</p>
+        <button type="button" onClick={onClose} className="text-[13px] text-graphite" aria-label="Close Companion">
+          ×
+        </button>
       </div>
 
       <div className="flex flex-col gap-2.5 pt-6">

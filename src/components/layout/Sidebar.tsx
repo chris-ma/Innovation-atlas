@@ -31,12 +31,26 @@ const libraryNav: NavEntry[] = [
   { title: 'Playbooks', icon: 'square' },
 ];
 
-export default function Sidebar() {
+type SidebarProps = {
+  open: boolean;
+  onClose: () => void;
+};
+
+export default function Sidebar({ open, onClose }: SidebarProps) {
   return (
-    <aside className="flex h-full w-[196px] shrink-0 flex-col border-r border-stone bg-bone px-3.5 pt-5 pb-3.5">
-      <div className="mb-1.5 flex items-center gap-2 pb-1.5 pl-2.5">
-        <LogoMark className="h-[13px] w-[15px] shrink-0 text-charcoal" />
-        <p className="text-[13px] font-semibold tracking-[1.8px] text-charcoal">ATLAS</p>
+    <aside
+      className={`fixed inset-y-0 left-0 z-50 flex h-full w-[220px] shrink-0 flex-col overflow-y-auto border-r border-stone bg-bone px-3.5 pt-5 pb-3.5 transition-transform duration-200 lg:sticky lg:top-0 lg:z-auto lg:h-screen lg:w-[196px] lg:translate-x-0 ${
+        open ? 'translate-x-0' : '-translate-x-full'
+      }`}
+    >
+      <div className="mb-1.5 flex items-center justify-between gap-2 pb-1.5 pl-2.5">
+        <div className="flex items-center gap-2">
+          <LogoMark className="h-[13px] w-[15px] shrink-0 text-charcoal" />
+          <p className="text-[13px] font-semibold tracking-[1.8px] text-charcoal">ATLAS</p>
+        </div>
+        <button type="button" onClick={onClose} className="p-1 text-graphite lg:hidden" aria-label="Close navigation">
+          ×
+        </button>
       </div>
 
       <NavItem title="Desk" iconKind="square" />

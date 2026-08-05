@@ -1,9 +1,9 @@
 export default function GateSummary() {
   return (
     <div className="flex w-full flex-col gap-2.5 rounded-[8px] bg-sand px-[18px] py-[15px]">
-      <div className="flex w-full items-center gap-3.5">
+      <div className="flex w-full flex-wrap items-center gap-3.5">
         <p className="shrink-0 text-[8.5px] font-semibold tracking-[0.8px] text-graphite">COMPUTED</p>
-        <p className="flex-1 text-[11px] leading-[15px] text-charcoal">
+        <p className="min-w-[220px] flex-1 text-[11px] leading-[15px] text-charcoal">
           5.00 of 9 weighted points = 56% confidence. Demand is evidenced and displacement is real. Price is the only thing left, and it
           carries the heaviest weight in the gate.
         </p>

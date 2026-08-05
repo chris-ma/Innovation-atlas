@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import Sidebar from './components/layout/Sidebar';
 import TopBar from './components/layout/TopBar';
 import CompanionPanel from './components/layout/CompanionPanel';
@@ -13,15 +14,28 @@ import EvidenceAndNotes from './components/validate/EvidenceAndNotes';
 import WhereAmIRail from './components/validate/WhereAmIRail';
 
 export default function App() {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [companionOpen, setCompanionOpen] = useState(false);
+
   return (
-    <div className="flex min-h-screen w-full bg-parchment">
-      <Sidebar />
+    <div className="flex min-h-screen w-full bg-parchment lg:relative">
+      {(sidebarOpen || companionOpen) && (
+        <div
+          className="fixed inset-0 z-40 bg-black/30 lg:hidden"
+          onClick={() => {
+            setSidebarOpen(false);
+            setCompanionOpen(false);
+          }}
+        />
+      )}
+
+      <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <TopBar />
+        <TopBar onOpenSidebar={() => setSidebarOpen(true)} onOpenCompanion={() => setCompanionOpen(true)} />
 
         <div className="flex min-w-0 flex-1">
-          <main className="min-w-0 flex-1 px-8 pb-10">
+          <main className="min-w-0 flex-1 px-4 pb-10 sm:px-6 lg:px-8">
             <StudioHeader />
 
             <div className="pt-[27px]">
@@ -30,8 +44,8 @@ export default function App() {
 
             <div className="mt-[27px] h-px w-full bg-stone" />
 
-            <div className="mt-[27px] flex items-start gap-8">
-              <div className="flex min-w-0 flex-1 flex-col gap-9">
+            <div className="mt-[27px] flex flex-col items-start gap-8 lg:flex-row">
+              <div className="flex min-w-0 w-full flex-1 flex-col gap-9">
                 <StageHeader />
                 <GateCriteriaSection />
                 <DemandPanel />
@@ -42,7 +56,7 @@ export default function App() {
                 <EvidenceAndNotes />
               </div>
 
-              <div className="w-px self-stretch bg-stone" />
+              <div className="hidden w-px self-stretch bg-stone lg:block" />
 
               <WhereAmIRail />
             </div>
@@ -50,7 +64,7 @@ export default function App() {
         </div>
       </div>
 
-      <CompanionPanel />
+      <CompanionPanel open={companionOpen} onClose={() => setCompanionOpen(false)} />
     </div>
   );
 }

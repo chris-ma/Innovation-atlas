@@ -25,11 +25,11 @@ export default function RecommendedFrameworks() {
         </div>
         <p className="text-[11px] text-graphite">Tools to help you test before building</p>
       </div>
-      <div className="flex w-full items-stretch gap-3">
+      <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {frameworks.map((fw) => {
           const IconComp = ICONS[fw.icon];
           return (
-            <div key={fw.title} className="flex flex-1 flex-col gap-2.5 rounded-[10px] border border-stone bg-bone px-3.5 py-3">
+            <div key={fw.title} className="flex flex-col gap-2.5 rounded-[10px] border border-stone bg-bone px-3.5 py-3">
               <IconComp className="size-[17px] text-charcoal" />
               <p className="text-xs font-medium text-charcoal">{fw.title}</p>
               <p className="text-[10.5px] leading-[15px] text-graphite">{fw.description}</p>

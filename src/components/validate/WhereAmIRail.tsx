@@ -3,7 +3,7 @@ import { knowns, progressSteps, unknowns } from '../../data/fishPlanner';
 
 export default function WhereAmIRail() {
   return (
-    <div className="flex w-[200px] shrink-0 flex-col gap-4">
+    <div className="flex w-full flex-col gap-4 lg:w-[200px] lg:shrink-0">
       <div className="flex items-center gap-1.5">
         <CompassIcon className="size-3.5 text-charcoal" />
         <p className="text-[13px] font-semibold text-charcoal">Where am I?</p>
