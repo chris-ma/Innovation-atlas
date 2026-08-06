@@ -184,6 +184,55 @@ export function ListSuggestionIcon({ className }: IconProps) {
   );
 }
 
+export function GenericLibraryIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 17 17" fill="none" className={className} aria-hidden="true">
+      <path
+        d="M4 1.8h9v13.4l-4.5-2.8-4.5 2.8V1.8Z"
+        stroke="currentColor"
+        strokeWidth="1.1"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function LockIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden="true">
+      <rect x="3" y="7" width="10" height="7" rx="1.6" stroke="currentColor" strokeWidth="1.1" />
+      <path d="M5.2 7V4.8a2.8 2.8 0 0 1 5.6 0V7" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
+      <circle cx="8" cy="10.3" r="1" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function UserIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden="true">
+      <circle cx="8" cy="5.2" r="2.7" stroke="currentColor" strokeWidth="1.1" />
+      <path d="M2.5 14c.9-3 3-4.5 5.5-4.5s4.6 1.5 5.5 4.5" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function LogoutIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden="true">
+      <path d="M6.5 2H3.5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
+      <path d="M10.5 5 14 8l-3.5 3M14 8H6" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function SendIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden="true">
+      <path d="M14 2 6.5 9.5M14 2 9.5 14l-3-4.5L2 6.5 14 2Z" stroke="currentColor" strokeWidth="1.1" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export function CompassIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 14 14" fill="none" className={className} aria-hidden="true">

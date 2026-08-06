@@ -2,33 +2,28 @@ import { LogoMark } from '../../assets/icons';
 import type { IconKind } from '../ui/Icon';
 import NavItem from '../ui/NavItem';
 import SectionLabel from '../ui/SectionLabel';
+import UserChip from './UserChip';
+import { useCurrentStudio } from '../../hooks/useCurrentStudio';
 
 type NavEntry = {
   title: string;
   description?: string;
   icon: IconKind;
-  active?: boolean;
+  to: string;
 };
 
-const journeyNav: NavEntry[] = [
-  { title: 'Discover', description: 'Understand the problem', icon: 'ring' },
-  { title: 'Validate', description: 'Test the assumptions', icon: 'dot', active: true },
-  { title: 'Launch', description: 'Ship the MVP', icon: 'tri' },
-  { title: 'Scale', description: 'Grow what works', icon: 'diamond' },
-];
-
 const studioNav: NavEntry[] = [
-  { title: 'Projects', icon: 'lines' },
-  { title: 'Evidence', icon: 'square' },
-  { title: 'Companion', icon: 'ring' },
+  { title: 'Projects', icon: 'lines', to: '/projects' },
+  { title: 'Evidence', icon: 'square', to: '/evidence' },
+  { title: 'Companion', icon: 'ring', to: '/companion' },
 ];
 
 const libraryNav: NavEntry[] = [
-  { title: 'Methods', icon: 'lines' },
-  { title: 'Templates', icon: 'square' },
-  { title: 'Case Studies', icon: 'lines' },
-  { title: 'Articles', icon: 'lines' },
-  { title: 'Playbooks', icon: 'square' },
+  { title: 'Methods', icon: 'lines', to: '/methods' },
+  { title: 'Templates', icon: 'square', to: '/templates' },
+  { title: 'Case Studies', icon: 'lines', to: '/case-studies' },
+  { title: 'Articles', icon: 'lines', to: '/articles' },
+  { title: 'Playbooks', icon: 'square', to: '/playbooks' },
 ];
 
 type SidebarProps = {
@@ -37,6 +32,15 @@ type SidebarProps = {
 };
 
 export default function Sidebar({ open, onClose }: SidebarProps) {
+  const studioId = useCurrentStudio();
+
+  const journeyNav: NavEntry[] = [
+    { title: 'Discover', description: 'Understand the problem', icon: 'ring', to: `/studio/${studioId}/discover` },
+    { title: 'Validate', description: 'Test the assumptions', icon: 'dot', to: `/studio/${studioId}/validate` },
+    { title: 'Launch', description: 'Ship the MVP', icon: 'tri', to: `/studio/${studioId}/launch` },
+    { title: 'Scale', description: 'Grow what works', icon: 'diamond', to: `/studio/${studioId}/scale` },
+  ];
+
   return (
     <aside
       className={`fixed inset-y-0 left-0 z-50 flex h-full w-[220px] shrink-0 flex-col overflow-y-auto border-r border-stone bg-bone px-3.5 pt-5 pb-3.5 transition-transform duration-200 lg:sticky lg:top-0 lg:z-auto lg:h-screen lg:w-[196px] lg:translate-x-0 ${
@@ -53,33 +57,26 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
         </button>
       </div>
 
-      <NavItem title="Desk" iconKind="square" />
+      <NavItem title="Desk" iconKind="square" to="/" end />
 
       <SectionLabel>JOURNEY</SectionLabel>
       {journeyNav.map((item) => (
-        <NavItem key={item.title} title={item.title} description={item.description} iconKind={item.icon} active={item.active} />
+        <NavItem key={item.title} title={item.title} description={item.description} iconKind={item.icon} to={item.to} />
       ))}
 
       <SectionLabel>STUDIO</SectionLabel>
       {studioNav.map((item) => (
-        <NavItem key={item.title} title={item.title} iconKind={item.icon} />
+        <NavItem key={item.title} title={item.title} iconKind={item.icon} to={item.to} />
       ))}
 
       <SectionLabel>LIBRARY</SectionLabel>
       {libraryNav.map((item) => (
-        <NavItem key={item.title} title={item.title} iconKind={item.icon} />
+        <NavItem key={item.title} title={item.title} iconKind={item.icon} to={item.to} />
       ))}
 
       <div className="flex-1" />
 
-      <div className="flex items-center gap-2.5 border-t border-stone px-2.5 pt-3.5 pb-0.5">
-        <div className="size-[26px] shrink-0 rounded-full bg-stone" />
-        <div className="flex min-w-0 flex-1 flex-col gap-px">
-          <p className="truncate text-[11.5px] font-medium text-charcoal">Christopher</p>
-          <p className="truncate text-[10px] text-graphite">Pro Plan</p>
-        </div>
-        <p className="shrink-0 text-[13px] text-graphite">›</p>
-      </div>
+      <UserChip />
     </aside>
   );
 }

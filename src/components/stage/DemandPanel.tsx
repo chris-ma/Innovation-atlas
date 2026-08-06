@@ -1,4 +1,4 @@
-import { demandFunnel, priceLadder } from '../../data/fishPlanner';
+import type { DemandData } from '../../types/studio';
 
 const BAR_COLOR: Record<string, string> = {
   stone: 'bg-stone',
@@ -7,30 +7,32 @@ const BAR_COLOR: Record<string, string> = {
   black: 'bg-black',
 };
 
-export default function DemandPanel() {
+type DemandPanelProps = {
+  data: DemandData;
+};
+
+export default function DemandPanel({ data }: DemandPanelProps) {
   return (
     <div className="flex w-full flex-col gap-3.5 rounded-[10px] border-[1.2px] border-clay bg-sand px-5 py-[18px]">
       <div className="flex w-full flex-wrap items-center justify-between gap-2">
         <div className="flex flex-col gap-[3px]">
-          <p className="font-serif text-[17px] leading-[21px] text-charcoal">Demand</p>
-          <p className="text-[10.5px] leading-[15px] text-graphite">
-            Does anyone want it, will they pay, and are they leaving the substitute behind?
-          </p>
+          <p className="font-serif text-[17px] leading-[21px] text-charcoal">{data.panelTitle}</p>
+          <p className="text-[10.5px] leading-[15px] text-graphite">{data.panelSubtitle}</p>
         </div>
         <div className="rounded-full bg-black/[0.28] px-3 py-1.5">
-          <p className="text-[9.5px] font-semibold whitespace-nowrap text-black">PRICE UNRESOLVED</p>
+          <p className="text-[9.5px] font-semibold whitespace-nowrap text-black">{data.badgeLabel}</p>
         </div>
       </div>
 
       <div className="flex flex-col items-stretch gap-3.5 lg:flex-row lg:items-start">
         <div className="flex flex-1 flex-col gap-2.5 rounded-[9px] border border-stone bg-parchment px-[15px] py-3.5">
-          <p className="text-[8.5px] font-semibold tracking-[0.8px] text-graphite">DEMAND FUNNEL</p>
+          <p className="text-[8.5px] font-semibold tracking-[0.8px] text-graphite">{data.funnelLabel}</p>
           <div className="flex items-baseline justify-between">
-            <p className="font-serif text-2xl leading-7 text-forest">21.9%</p>
-            <p className="text-[10px] text-graphite">threshold 15%</p>
+            <p className="font-serif text-2xl leading-7 text-forest">{data.funnelHeadline}</p>
+            <p className="text-[10px] text-graphite">{data.funnelThreshold}</p>
           </div>
           <div className="flex flex-col gap-2.5">
-            {demandFunnel.map((row) => (
+            {data.funnel.map((row) => (
               <div key={row.label} className="flex flex-col gap-1">
                 <div className="flex items-center justify-between text-[10.5px] text-charcoal">
                   <p>{row.label}</p>
@@ -42,19 +44,17 @@ export default function DemandPanel() {
               </div>
             ))}
           </div>
-          <p className="text-[10px] leading-[14px] text-graphite">
-            Signup conversion cleared its threshold at n = 1,423. The price step is where the funnel stalls.
-          </p>
+          <p className="text-[10px] leading-[14px] text-graphite">{data.funnelNote}</p>
         </div>
 
         <div className="flex flex-1 flex-col gap-2.5 rounded-[9px] border-[1.2px] border-black/50 bg-parchment px-[15px] py-3.5">
-          <p className="text-[8.5px] font-semibold tracking-[0.8px] text-black">PRICE LADDER</p>
+          <p className="text-[8.5px] font-semibold tracking-[0.8px] text-black">{data.ladderLabel}</p>
           <div className="flex items-baseline justify-between">
-            <p className="font-serif text-2xl leading-7 text-black">62 / 100</p>
-            <p className="text-[10px] text-graphite">responses</p>
+            <p className="font-serif text-2xl leading-7 text-black">{data.priceLadderHeadline}</p>
+            <p className="text-[10px] text-graphite">{data.priceLadderSub}</p>
           </div>
           <div className="flex flex-col gap-2.5">
-            {priceLadder.map((row) => (
+            {data.priceLadder.map((row) => (
               <div key={row.label} className="flex flex-col gap-1">
                 <div className={`flex items-center justify-between text-[10.5px] text-charcoal ${row.emphasis ? 'font-medium' : ''}`}>
                   <p>{row.label}</p>
@@ -73,25 +73,20 @@ export default function DemandPanel() {
             ))}
           </div>
           <div className="rounded-[6px] bg-black/[0.16] px-2.5 py-2">
-            <p className="text-[10px] leading-[14px] text-charcoal">
-              Provisional. Sitting exactly on the 8% threshold at $29, which is the worst possible place to stop early — resolve at n = 100
-              or not at all.
-            </p>
+            <p className="text-[10px] leading-[14px] text-charcoal">{data.priceLadderNote}</p>
           </div>
         </div>
 
         <div className="flex w-full flex-col gap-2.5 rounded-[9px] border border-stone bg-parchment px-[15px] py-3.5 lg:w-[260px] lg:shrink-0">
-          <p className="text-[8.5px] font-semibold tracking-[0.8px] text-forest">DISPLACEMENT</p>
+          <p className="text-[8.5px] font-semibold tracking-[0.8px] text-forest">{data.displacementLabel}</p>
           <div className="flex items-baseline justify-between">
-            <p className="font-serif text-2xl leading-7 text-forest">58%</p>
-            <p className="text-[10px] text-graphite">of signups</p>
+            <p className="font-serif text-2xl leading-7 text-forest">{data.displacementHeadline}</p>
+            <p className="text-[10px] text-graphite">{data.displacementSub}</p>
           </div>
-          <p className="text-[10.5px] leading-[15px] text-charcoal">
-            came from spreadsheets — the substitute Discover identified. The offer is pulling people off the thing they already used.
-          </p>
+          <p className="text-[10.5px] leading-[15px] text-charcoal">{data.displacementNote}</p>
           <div className="flex items-center gap-2 border-t border-stone pt-2 text-graphite">
             <p className="text-[11px]">↩</p>
-            <p className="flex-1 text-[9.5px] leading-[13px]">Chains from the Discover substitute map</p>
+            <p className="flex-1 text-[9.5px] leading-[13px]">{data.displacementChainNote}</p>
           </div>
         </div>
       </div>
